@@ -1,0 +1,35 @@
+{
+  "sensor_mapping": {
+    "DNOC V3 0002-accelX.csv": "Acceleration_X",
+    "DNOC V3 0002-accelY.csv": "Acceleration_Y",
+    "DNOC V3 0002-gas.csv": "Gas",
+    "DNOC V3 0002-pressure.csv": "Pressure",
+    "DNOC V3 0002-temperature.csv": "Temperature"
+  },
+  "site_id": "field_site_01",
+  "box_id": "box_0002",
+  "analysis": {
+    "anomaly_method": "iqr",
+    "anomaly_threshold": 3.0,
+    "gap_threshold_seconds": 30
+  },
+  "quality_weights": {
+    "missing_values": 10,
+    "duplicate_timestamps": 10,
+    "data_gaps_per_gap": 5
+  },
+  "visualization": {
+    "figure_size": [14, 8],
+    "dpi": 150,
+    "style": "whitegrid"
+  },
+  "watcher": {
+    "incoming_dir": "incoming",
+    "poll_interval_seconds": 10,
+    "required_columns": ["time", "value"]
+  },
+  "archival": {
+    "archive_dir": "archives",
+    "retention_days": 30
+  }
+}
