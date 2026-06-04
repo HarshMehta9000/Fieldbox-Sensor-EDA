@@ -1,8 +1,10 @@
-# Fieldbox-Sensor-Eda
+# fieldbox-sensor-eda
 
 Automated EDA pipeline for IoT sensor data. Drop CSVs in a folder, run one command, get quality reports, anomaly detection, visualizations, and a plain-English narrative summary — no manual analysis needed.
 
 Built for time series sensor data (accelerometer, temperature, pressure, gas) but works with any CSV that has `time` and `value` columns.
+
+![Time Series](output/01_time_series.png)
 
 ---
 
@@ -181,6 +183,11 @@ Edit `config.json` to map filenames to readable sensor names, adjust anomaly thr
 
 > **Temperature** recorded 8,543 data points over 23.7 hours. The signal is extremely stable with near-zero variance, ranging from 70.0625 to 70.3125 (mean 70.1752, std 0.0234). Sampling is highly regular at ~10.0s intervals with negligible jitter. Data quality is excellent (100/100). No anomalies were detected in this sensor.
 
+### Visualizations
+
+| Time Series | Statistics | Anomalies | Correlations |
+|:-----------:|:----------:|:---------:|:------------:|
+| ![](output/01_time_series.png) | ![](output/02_statistics.png) | ![](output/03_anomalies.png) | ![](output/04_correlations.png) |
 
 ---
 
