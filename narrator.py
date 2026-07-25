@@ -1,7 +1,7 @@
 """
 EDA Summary Narrator
 Reads the JSON analysis report and generates a plain-English narrative
-for each sensor — describing behavior, trends, and concerns.
+for each sensor, describing behavior, trends, and concerns.
 
 Output: NARRATIVE_SUMMARY.md
 """
@@ -60,7 +60,7 @@ def narrate_sensor(name, quality, anomaly_info):
             )
         else:
             lines.append(
-                f"Sampling is irregular — mean interval {mean_int:.1f}s but jitter is high "
+                f"Sampling is irregular, mean interval {mean_int:.1f}s but jitter is high "
                 f"({jitter:.1f}s std), which may indicate connectivity or buffering issues."
             )
 
@@ -98,13 +98,13 @@ def narrate_sensor(name, quality, anomaly_info):
         lines.append("No anomalies were detected in this sensor.")
     elif anom_pct < 1:
         lines.append(
-            f"{anom_count} anomalies flagged ({anom_pct:.2f}% of readings) — "
+            f"{anom_count} anomalies flagged ({anom_pct:.2f}% of readings), "
             f"a small number that likely represents isolated spikes rather than a systemic issue."
         )
     else:
         lines.append(
             f"{anom_count} anomalies detected ({anom_pct:.2f}% of readings). "
-            f"This is elevated and warrants investigation — check for environmental "
+            f"This is elevated and warrants investigation, check for environmental "
             f"disturbances or sensor calibration drift."
         )
 
@@ -120,7 +120,7 @@ def generate_narrative(json_path, output_dir="output"):
     summ = report["summary"]
 
     md = []
-    md.append("# Sensor Analysis — Plain-English Summary\n\n")
+    md.append("# Sensor Analysis: Plain-English Summary\n\n")
     md.append(f"*Auto-generated {datetime.now().strftime('%Y-%m-%d %H:%M')}*\n\n")
     md.append(
         f"This report covers **{summ['total_sensors']} sensors** "
@@ -153,7 +153,7 @@ def generate_narrative(json_path, output_dir="output"):
             md.append(f"Sensors needing attention: **{', '.join(bad)}**. ")
         if summ["total_anomalies"] > 0:
             md.append(
-                f"A total of {summ['total_anomalies']} anomalies were flagged — "
+                f"A total of {summ['total_anomalies']} anomalies were flagged, "
                 f"review the anomaly plots to determine if intervention is needed.\n"
             )
     else:

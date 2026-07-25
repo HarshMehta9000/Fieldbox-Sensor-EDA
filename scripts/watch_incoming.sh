@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# watch_incoming.sh — File ingestion watchdog
+# watch_incoming.sh: File ingestion watchdog
 #
 # Polls the incoming/ directory for new CSV files.
 # When found: validates schema (must have 'time' and 'value' columns),
@@ -66,15 +66,15 @@ process_incoming() {
             local line_count
             line_count=$(wc -l < "$csv" | tr -d ' ')
             if [ "$line_count" -le 1 ]; then
-                log "REJECTED $basename — file has no data rows"
+                log "REJECTED $basename, file has no data rows"
                 mv "$csv" "$REJECTED/$basename"
                 continue
             fi
 
-            log "VALID $basename ($line_count lines) — moving to $DATA_DIR/"
+            log "VALID $basename ($line_count lines), moving to $DATA_DIR/"
             mv "$csv" "$DATA_DIR/$basename"
         else
-            log "REJECTED $basename — missing 'time' or 'value' columns"
+            log "REJECTED $basename, missing 'time' or 'value' columns"
             mv "$csv" "$REJECTED/$basename"
         fi
     done

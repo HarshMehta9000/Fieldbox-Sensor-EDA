@@ -226,7 +226,7 @@ class SensorAnalyzer:
                 adf = pd.DataFrame(self.anomalies[name]["records"])
                 adf["time"] = pd.to_datetime(adf["time"])
                 ax.scatter(adf["time"], adf["value"], s=100, c="red", alpha=0.8, marker="x", label="Anomalies", zorder=5)
-            ax.set_title(f"{name} — Anomaly Detection", fontweight="bold")
+            ax.set_title(f"{name}: Anomaly Detection", fontweight="bold")
             ax.set_ylabel("Value")
             ax.legend()
             ax.grid(True, alpha=0.3)

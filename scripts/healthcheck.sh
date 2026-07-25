@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# healthcheck.sh — Pre-flight pipeline validation
+# healthcheck.sh: Pre-flight pipeline validation
 #
 # Checks everything needed before running the analysis:
 #   - Python version (3.8+ required)
@@ -46,7 +46,7 @@ check_warn() {
 }
 
 echo "================================================"
-echo "  fieldbox-sensor-eda — Health Check"
+echo "  fieldbox-sensor-eda: Health Check"
 echo "================================================"
 echo ""
 
@@ -124,7 +124,7 @@ AVAIL_MB=$((AVAIL_KB / 1024))
 if [ "$AVAIL_MB" -gt 100 ]; then
     check_pass "${AVAIL_MB}MB available (>100MB required)"
 else
-    check_fail "Only ${AVAIL_MB}MB available — need at least 100MB"
+    check_fail "Only ${AVAIL_MB}MB available, need at least 100MB"
 fi
 
 # --- Data files ---
@@ -148,7 +148,7 @@ if [ "$CSV_COUNT" -gt 0 ]; then
         done
     fi
 else
-    check_warn "No CSV files in data/ — add sensor data before running"
+    check_warn "No CSV files in data/, add sensor data before running"
 fi
 
 # --- Config file ---
@@ -175,7 +175,7 @@ if [ "$FAIL" -eq 0 ]; then
     echo "================================================"
     exit 0
 else
-    echo "  Status: NOT READY — fix failures above"
+    echo "  Status: NOT READY, fix failures above"
     echo "================================================"
     exit 1
 fi

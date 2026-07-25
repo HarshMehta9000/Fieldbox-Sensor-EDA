@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# run_analysis.sh — One-command pipeline execution
+# run_analysis.sh: One-command pipeline execution
 # Usage: ./scripts/run_analysis.sh [data_dir] [output_dir]
 #
 
@@ -11,7 +11,7 @@ OUTPUT_DIR="${2:-output}"
 SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "================================================"
-echo "  fieldbox-sensor-eda — Run Analysis"
+echo "  fieldbox-sensor-eda: Run Analysis"
 echo "================================================"
 echo ""
 

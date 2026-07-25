@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# setup.sh — First-time environment setup
+# setup.sh: First-time environment setup
 # Creates directories, installs deps, runs a validation test.
 #
 
@@ -10,7 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$SCRIPT_DIR"
 
 echo "================================================"
-echo "  fieldbox-sensor-eda — Setup"
+echo "  fieldbox-sensor-eda: Setup"
 echo "================================================"
 echo ""
 
